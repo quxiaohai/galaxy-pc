@@ -1,0 +1,96 @@
+@use 'sass:math';
+
+//随机数字
+@function parse-random($value) {
+@return round(random() * $value);
+}
+$randomId: parse-random(1000000);
+
+$spriteSrc: '~assets/images/sprites/sprite.png?v=#{$randomId}';
+$dpr: 1;
+
+$spriteWidth: 226px;
+$spriteHeight: 168px;
+  $douyin: -176px -116px 16px 16px;
+  $idesals: 0px 0px 80px 80px;
+  $jd: -200px -116px 16px 16px;
+  $m_idesals: -88px -88px 50px 50px;
+  $m_people: -176px 0px 50px 50px;
+  $m_relationship: -176px -58px 50px 50px;
+  $people: -88px 0px 80px 80px;
+  $relationship: 0px -88px 80px 80px;
+  $tmall: -176px -140px 16px 16px;
+
+@function strip-units($number){
+  @return math.div($number, $number * 0 + 1);
+}
+
+@function format-zero($number){
+  @if $number == 0 {
+    @return 1;
+  }@else{
+    @return $number;
+  }
+}
+
+@mixin sprite-width($sprite) {
+  width: math.div(nth($sprite, 3), $dpr);
+}
+
+@mixin sprite-height($sprite) {
+  height: math.div(nth($sprite, 4), $dpr);
+}
+
+@mixin sprite-position($sprite) {
+  background-position: nth($sprite, 1)  nth($sprite, 2);
+}
+
+@mixin sprite($sprite) {
+  @include sprite-position($sprite);
+  @include sprite-width($sprite);
+  @include sprite-height($sprite);
+}
+
+%common-sprite{
+  background-image: url('#{$spriteSrc}');
+  background-repeat: no-repeat;
+  background-size: math.div($spriteWidth, $dpr) math.div($spriteHeight, $dpr);
+  display: inline-block;
+}
+
+  .icon-sprite-douyin {
+    @extend %common-sprite;
+    @include sprite($douyin);
+  }
+  .icon-sprite-idesals {
+    @extend %common-sprite;
+    @include sprite($idesals);
+  }
+  .icon-sprite-jd {
+    @extend %common-sprite;
+    @include sprite($jd);
+  }
+  .icon-sprite-m_idesals {
+    @extend %common-sprite;
+    @include sprite($m_idesals);
+  }
+  .icon-sprite-m_people {
+    @extend %common-sprite;
+    @include sprite($m_people);
+  }
+  .icon-sprite-m_relationship {
+    @extend %common-sprite;
+    @include sprite($m_relationship);
+  }
+  .icon-sprite-people {
+    @extend %common-sprite;
+    @include sprite($people);
+  }
+  .icon-sprite-relationship {
+    @extend %common-sprite;
+    @include sprite($relationship);
+  }
+  .icon-sprite-tmall {
+    @extend %common-sprite;
+    @include sprite($tmall);
+  }

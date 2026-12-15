@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>Document</title>
+    </head>
+
+    <body>
+        <div class="box">
+            <div class="inbox">
+                <div class="content">
+                    <div class="title">
+                        <h4>一、计划一</h4>
+                        <ul>
+                            <li>
+                                云鲸智能的Logo、“云鲸智能”等文字、图形及其组合，以及云鲸智能的其他标识、徽记、云鲸智能服务的名称等为云鲸智能在中国和其他国家的注册商标。未经云鲸智能书面授权，任何人不得以任何方式展示、使用或做其他处理（包括但不限于复制、传播、展示、镜像、上传、下载），也不得向他人表明您有权展示、使用或做其他处理。
+                            </li>
+                            <li>云鲸智能所有的产品、服务、技术与所有程序（以下或简称“技术服务”）的知识产权均归属于云鲸智能或归其权利人所有。</li>
+                            <li>
+                                除非云鲸智能另行声明，云鲸智能拥有云鲸智能在内发布文档等信息（包括但不限于文字、图形、图片、照片、音频、视频、图标、色彩、版面设计、电子文档）的所有权利（包括但不限于版权、商标权、专利权、商业秘密和其他所有相关权利）。未经云鲸智能许可，任何人不得擅自使用如上内容（包括但不限于通过程序或设备监视、复制、转播、展示、镜像、上传、下载云鲸智能内的任何内容）。被授权浏览、复制、打印和传播属于云鲸智能内信息内容的，该等内容都不得用于商业目的且所有信息内容及其任何部分的使用都必须包括此权利声明。
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="title">
+                        <h4>二、计划二</h4>
+                        <ul>
+                            <li>
+                                云鲸智能在此提示，您在使用云鲸智能服务期间应当遵守中华人民共和国的法律，不得危害网络安全，不得利用云鲸智能的服务从事侵犯他人名誉、隐私、知识产权和其他合法权益的活动。尽管有前述提示，云鲸智能不对您使用云鲸智能服务的用途和目的承担任何责任。
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="title">
+                        <h4>三、计划三</h4>
+                        <ul>
+                            <li>
+                                我们尊重知识产权，反对并打击侵犯知识产权的行为。任何组织或个人认为云鲸智能客户端页面内容可能侵犯其合法权益的，可以通过向云鲸智能的客服提出书面权利通知，云鲸智能将在收到知识产权权利人合格通知后依法尽快处理。
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script>
+        var screenwidth = document.getElementsByClassName('inbox')[0].offsetWidth;
+        var title = document.getElementsByClassName('title');
+        if (screenwidth < 340) {
+            console.log(title.length);
+            for (var i = 0; i < title.length; i++) {
+                title[i].style.fontSize = '14px';
+                // console.log(title[1].style)
+            }
+        }
+        if (screenwidth > 340 && screenwidth < 400) {
+            console.log('12');
+            for (var i = 0; i < title.length; i++) {
+                title[i].style.fontSize = '16px';
+                // console.log(title[1].style)
+            }
+        }
+        // console.log(window.screenwidth)
+    </script>
+    <style>
+        body {
+            counter-reset: section;
+            -webkit-overflow-scrolling: touch;
+            background-color: #f0f4fa;
+        }
+        ul {
+            padding: unset;
+        }
+        li {
+            list-style-type: none;
+        }
+        h4 {
+            margin: 10px 0;
+            counter-reset: subsection;
+            counter-increment: section;
+        }
+
+        html {
+            height: 100vh;
+        }
+
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        body .box {
+            width: 100%;
+            height: 100%;
+        }
+
+        .box .inbox {
+            width: 100%;
+            height: 100%;
+        }
+
+        .box .inbox .content {
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 15px;
+            box-sizing: border-box;
+            color: rgb(39, 39, 39);
+        }
+
+        .box .inbox .content h3 {
+            margin: 10px 0 0 0;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgb(201, 201, 201);
+        }
+
+        .box .inbox .content ul li::before {
+            counter-increment: subsection;
+            content: counter(section) '.' counter(subsection) '.';
+        }
+        .box .inbox .content ul li li::before {
+            content: counter(section) '.' counter(subsection) '.' counter(minsection) '.';
+        }
+        .box .inbox .content .title {
+            color: rgb(73, 73, 73);
+            counter-reset: minsection;
+        }
+        .box .inbox .content .title ul {
+            color: rgb(112, 112, 112);
+        }
+    </style>
+</html>

@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "@/*":["./*"],
+            "lib/*": ["./src/lib/*"],
+            "common/*": ["./src/common/*"],
+            "views/*": ["./src/views/*"],
+            "assets/*": ["./assets/*"]
+        }
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules"]
+}
